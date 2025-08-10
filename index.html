@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chicago Solar Eligibility Check</title>
+</head>
+<body>
+  <h1>Is Your Power Bill This High?</h1>
+  <img src="electric_bill_blurred.jpeg" alt="Bill"/>
+  <form id="leadForm">
+    <input name="full_name" placeholder="Full Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+    const ZAPIER_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/XXXXXXX/XXXXXXXXX";
+    const form = document.getElementById('leadForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.timestamp = new Date().toISOString();
+      try {
+        await fetch(ZAPIER_WEBHOOK_URL, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+        alert('Submitted');
+      } catch(err) { alert('Error'); }
+    });
+  </script>
+</body>
+</html>
